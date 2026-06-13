@@ -1,6 +1,9 @@
 # Serverless Computing and Azure Durable Functions: A Critical Analysis
 
-## Todd O'Neil, June 2026
+### Name: Todd O'Neil
+### Student Number: 040573645
+### Course Code: CST8917
+### Date: June 2026
 
 ## Part 1: Summary of “Serverless Computing: One Step Forward, Two Steps Back”
 ### Main Arguement
@@ -11,13 +14,13 @@ The "one step forward" is real: FaaS removes the burden of managing servers, aut
 The paper doesn’t reject serverless computing as a concept, but rather points out how it has been implemented and in some cases marketed, and call for the research community to build something better.  
 
 ### Key Limitations Identified
-The authors identify five core limitations of first-generation FaaS platforms. First, execution time constraints. Functions are shutdown after a maximum of 15 minutes on most platforms, making them unsuitable for any workload that requires sustained, long-running computation.  
+The authors identify some core limitations of first-generation FaaS platforms. First, execution time constraints. Functions are shutdown after a maximum of 15 minutes on most platforms, making them unsuitable for any workload that requires sustained, long-running computation.  
 
-Second, communication and network limitations. According to the paper, a single cloud function averages only around 538 Mbps of throughput, far slower than a local disk and this bandwidth shrinks further as the number of parallel functions increases, creating a bottleneck when users need the most performance. Making it worse, functions are not directly addressable over a network, so they cannot communicate with each other directly.  
+Second, communication and network limitations. According to the paper, a single cloud function averages only around 538 Mbps of throughput, far slower than a local disk. This bandwidth shrinks further as the number of parallel functions increases, creating a bottleneck when users need the most performance. Making it worse, functions are not directly addressable over a network, so they cannot communicate with each other directly.  
 
 Third, the data shipping anti-pattern. Since functions cannot reach the data where it lives, data must be moved to wherever the function happens to run. This is the opposite of good distributed systems design, where code should travel to data, not the other way around. Fourth, limited hardware access. Functions cannot access GPUs, large amounts of memory, or specialized hardware, ruling them out for machine learning training, video processing, and similar workloads.  
 
-Lastly, challenges for distributed computing. The inability to hold state or run for extended periods makes implementing fundamental distributed systems concepts like leader election or consensus, wildly expensive and slow. The authors demonstrated that leader election via cloud storage took over 16 seconds per round, and supporting a 1,000-node cluster would cost a minimum of $450 per hour just in storage access fees.
+Fourth, challenges for distributed computing. The inability to hold state or run for extended periods makes implementing distributed systems concepts like leader election or consensus, wildly expensive and slow. The authors demonstrated that leader election via cloud storage took over 16 seconds per round, and supporting a 1,000-node cluster would cost a minimum of $450 per hour just in storage access fees.
 
 ### Proposed Future Directions
 The authors outline several characteristics they believe future cloud platforms must adopt.  
@@ -46,7 +49,7 @@ Orchestrator functions are not bound by regular timeout rules, because they spen
 
 Activity functions, however, do remain subject to standard Azure Functions timeout rules, which default to 5 minutes on the entry-level Consumption plan but can be configured to be unlimited on higher-tier plans such as the Premium plan (Microsoft Learn, 2026).  
 
-This is only a partial solution. Activity functions that involve genuinely long-running tasks still require careful architectural planning. Regardless, for most enterprise workflows, the orchestrator’s ability to wait indefinitely represents a significant improvement over the hard limits the paper described.
+This is only a partial solution. Activity functions that involve genuinely long-running tasks still require careful architectural planning. Regardless, for most enterprise workflows, the orchestrator’s ability to wait indefinitely represents a sizable improvement over the hard limits the paper described.
 
 ### Communication Between Functions
 The paper criticized standard FaaS platforms because functions cannot communicate directly with each other and must instead pass data through slow external storage services such as Amazon S3 or DynamoDB. 
@@ -75,7 +78,7 @@ However, the paper’s deeper complaints were aimed at something larger. A serve
 
 Like everything is software development it’s a trade-off. Azure Durable Functions solves some of the paper’s complaints. It is an excellent solution for coordination and statefulness workloads the paper identified and it shows a lot of progress. It lacks severely in its ability for distributed systems and data-intensive scenarios the paper cared most about.
 
-Azure Durable Functions has it's uses, expecially in workflows that contain multi-step business processes. In that regard they certainly come to the rescue.  However for more demanding workflows in the ever growing area of ML, AI, and massive data processing it isn't somethign to be called upon or relied on.
+Azure Durable Functions has it's uses, expecially in workflows that contain multi-step business processes. In that regard they certainly come to the rescue. However for more demanding workflows in the ever growing area of ML, AI, and massive data processing it isn't somethign to be called upon or relied on.
 
 ### References
 Microsoft Learn. (2026). Durable Functions types and features overview. Microsoft Azure Documentation. https://learn.microsoft.com/en-us/azure/azure-functions/durable/durable-functions-types-features-overview
@@ -90,3 +93,7 @@ azure-elevate.hashnode.dev. (2025, February 12). A deep dive into Azure Durable 
 
 Microsoft Learn. (2026). Azure Functions Premium Plan.
 https://learn.microsoft.com/en-us/azure/azure-functions/functions-premium-plan?tabs=portal
+
+
+### AI Disclosure Statement
+Claude AI was used in this paper for spelling and gramatical errors.  I also used it to proof-read and compare this paper against the article to check if my explanations were sufficient, it gave some re-wording suggestions, but I found them to be too "jargony".
