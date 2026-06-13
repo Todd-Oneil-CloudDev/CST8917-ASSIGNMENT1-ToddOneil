@@ -78,7 +78,7 @@ However, the paper’s deeper complaints were aimed at something larger. A serve
 
 Like everything is software development it’s a trade-off. Azure Durable Functions solves some of the paper’s complaints. It is an excellent solution for coordination and statefulness workloads the paper identified and it shows a lot of progress. It lacks severely in its ability for distributed systems and data-intensive scenarios the paper cared most about.
 
-Azure Durable Functions has it's uses, expecially in workflows that contain multi-step business processes. In that regard they certainly come to the rescue. However for more demanding workflows in the ever growing area of ML, AI, and massive data processing it isn't somethign to be called upon or relied on.
+Azure Durable Functions has it's uses, expecially in workflows that contain multi-step business processes. In that regard they certainly come to the rescue. However for more demanding workflows in the ever growing area of ML, AI, and massive data processing it isn't something to be called upon or relied on.  It's just not built for those types of workloads, and that's OK.  Not every service needs to be a solution for every type of workload, Durable Fucntions has it's place and what it does, it does very well.
 
 ### References
 Microsoft Learn. (2026). Durable Functions types and features overview. Microsoft Azure Documentation. https://learn.microsoft.com/en-us/azure/azure-functions/durable/durable-functions-types-features-overview
